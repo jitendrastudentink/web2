@@ -38,6 +38,7 @@
   "name": "Studentink Champions",
   "parentOrganization": { "@type": "Organization", "name": "Studentink", "legalName": "Jaynik Eduserve Private Limited" },
   "url": "https://studentink.octopod.co.in/studentink-champions.html",
+  "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "telephone": "+91-9974411065", "email": "support@studentink.zohodesk.in", "areaServed": "IN" },
   "sameAs": [ "https://www.instagram.com/studentink.champions/" ]
 }
 </script>
@@ -213,6 +214,22 @@ header{position:sticky;top:0;z-index:60;background:rgba(22,34,140,.96);backdrop-
 .ig-nav:hover{background:var(--yellow)}
 .ig-prev{left:-12px}.ig-next{right:-12px}
 
+/* SUPPORT / NEED HELP */
+.support{background:linear-gradient(180deg,#fff,#f0f2fc)}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px;margin:0 auto}
+.help-card{display:flex;align-items:center;gap:16px;min-width:0;background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(22,34,140,.08);border:2px solid transparent;transition:.2s}
+.help-card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.help-ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem}
+.help-card.call .help-ico{background:#dcf5e6}
+.help-card.mail .help-ico{background:#ffdbe9}
+.help-txt{min-width:0}
+.help-txt span{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.help-txt b{display:block;font-family:var(--head);font-weight:600;font-size:1.15rem;color:var(--blue);overflow-wrap:break-word}
+.help-card.call .help-txt b{white-space:nowrap}
+@media(max-width:640px){.help-grid{grid-template-columns:1fr}.help-card{padding:18px}}
+/* narrow phones: icon above the text so the email gets the full card width (breaks after "support@") */
+@media(max-width:480px){.help-card{flex-direction:column;text-align:center;gap:10px}.help-txt b{font-size:1.05rem}}
+
 /* FOOTER */
 footer{background:var(--blue-2);color:rgba(255,255,255,.75);padding:44px 0;text-align:center}
 footer .logo{justify-content:center;margin-bottom:14px}
@@ -245,6 +262,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
       <a href="#practice">Practice</a>
       <a href="#how">How it works</a>
       <a href="#how-to-play">How to play</a>
+      <a href="#support">Support</a>
     </nav>
     <button class="menu-btn" aria-label="menu">☰</button>
   </div>
@@ -345,6 +363,24 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
         <div class="ig-track"></div>
         <button class="ig-nav ig-next" aria-label="Next posts" data-ga="Insta Slider Next">›</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT / NEED HELP -->
+<section class="support" id="support">
+  <div class="wrap">
+    <h2 class="sec-title">Need Help?</h2>
+    <p class="sec-sub">Questions about registration, payment or a championship? Call or email our support team.</p>
+    <div class="help-grid">
+      <a class="help-card call" href="tel:+919974411065" data-ga="Support Call">
+        <span class="help-ico" aria-hidden="true">📞</span>
+        <span class="help-txt"><span>Call us</span><b>+91 99744 11065</b></span>
+      </a>
+      <a class="help-card mail" href="mailto:support@studentink.zohodesk.in?subject=Studentink%20Champions%20support" data-ga="Support Email">
+        <span class="help-ico" aria-hidden="true">✉️</span>
+        <span class="help-txt"><span>Email us</span><b>support@<wbr>studentink.zohodesk.in</b></span>
+      </a>
     </div>
   </div>
 </section>
