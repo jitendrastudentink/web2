@@ -134,6 +134,70 @@ header{position:sticky;top:0;z-index:60;background:rgba(22,34,140,.96);backdrop-
 .load-msg{max-width:560px;margin:0 auto;text-align:center;color:var(--muted);background:#fff;border-radius:18px;padding:28px 22px;box-shadow:0 8px 24px rgba(22,34,140,.08)}
 .load-msg a{color:var(--pink);font-weight:600}
 
+/* MEET OUR JURY — cards + a <dialog> per judge for the full profile */
+.jury{color:#fff;background:
+  radial-gradient(50% 40% at 85% 0%,rgba(236,43,122,.18),transparent 60%),
+  radial-gradient(45% 40% at 5% 100%,rgba(41,182,246,.16),transparent 60%),
+  linear-gradient(160deg,var(--blue-3),var(--blue) 55%,var(--blue-2))}
+.jury-head{text-align:center}
+.jury-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#1a1a00;font-family:var(--head);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;border-radius:40px;margin-bottom:16px}
+.jury .sec-title{color:#fff}
+.jury .sec-title span{color:var(--yellow)}
+.jury .sec-sub{color:rgba(255,255,255,.78);max-width:620px}
+.jury-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.jury-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px 22px;transition:.25s}
+.jury-card:hover{transform:translateY(-6px);border-color:rgba(255,210,63,.55);background:rgba(255,255,255,.09)}
+.jury-photo{display:block;width:200px;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--yellow);border-radius:16px;box-shadow:0 10px 30px rgba(255,210,63,.22);margin-bottom:20px}
+.jury-card h3{font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:6px}
+.jury-role{font-size:.84rem;font-weight:600;font-style:italic;color:var(--yellow);margin-bottom:12px}
+.jury-ig{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 14px 5px 6px;border-radius:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);font-size:.84rem;font-weight:500;color:#fff;transition:.2s}
+.jury-ig:hover{border-color:var(--yellow);background:rgba(255,255,255,.14)}
+.jury-ig span:last-child{min-width:0}
+.ig-ico{flex:none;width:24px;height:24px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.3' cy='6.7' r='.7' fill='%23fff'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(45deg,#f9a03f,#dd2a7b 55%,#8134af)}
+.jury-bio{flex:1;font-size:.9rem;color:rgba(255,255,255,.78);margin:14px 0 18px}
+.jury-stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-bottom:20px}
+.jury-stats li{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);border-radius:12px;padding:8px 4px;font-size:.7rem;line-height:1.3;color:rgba(255,255,255,.72)}
+.jury-stats b{display:block;font-family:var(--head);font-weight:700;font-size:1.2rem;color:var(--yellow)}
+.jury-more{padding:11px 24px;font-size:.92rem}
+/* full profile popup */
+.jury-modal{width:min(920px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--blue-3),var(--blue) 60%,#121c78);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.jury-modal::backdrop{background:rgba(8,12,48,.62);backdrop-filter:blur(4px)}
+.jury-modal[open]{animation:jm-in .22s ease-out}
+@keyframes jm-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.jury-modal[open]{animation:none}.jury-card:hover{transform:none}}
+html:has(.jury-modal[open]){overflow:hidden}
+.jm-close{position:absolute;top:14px;right:14px;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;transition:.2s}
+.jm-close:hover,.jm-close:focus-visible{background:var(--yellow);color:#1a1a00}
+.jm-body{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:32px}
+.jm-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.jm-head img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--yellow);border-radius:16px;box-shadow:0 10px 30px rgba(255,210,63,.22)}
+.jm-head h3{font-size:1.9rem;font-weight:700;color:#fff;margin:4px 0 6px;padding-right:44px}
+.jm-head .jury-role{font-size:.9rem;margin-bottom:4px}
+.jm-edu{font-size:.88rem;font-style:italic;color:rgba(255,255,255,.7)}
+.jm-about{font-size:.95rem;line-height:1.75;color:rgba(255,255,255,.86);margin-top:12px}
+.jm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:30px}
+.jm-cols h4{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:14px}
+.jm-list{list-style:none}
+.jm-list li{position:relative;padding-left:18px;margin-bottom:10px;font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.78)}
+.jm-list li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.jm-list b{font-weight:600;color:#fff}
+.jm-list .yr{font-weight:600;color:#ffe27a}
+@media(max-width:640px){
+  .jm-body{padding:24px 18px}
+  .jm-head{grid-template-columns:1fr;gap:18px}
+  .jm-head img{width:160px}
+  .jm-head h3{font-size:1.55rem}
+  .jm-cols{grid-template-columns:1fr;gap:22px;margin-top:24px}
+}
+/* narrow phones (down to 280px): smaller badge and Instagram pill; long handles break only after "_" (<wbr>) */
+@media(max-width:480px){
+  .jury-card{padding:22px 16px}
+  .jury-stats li{font-size:.66rem}
+  .jury-badge{font-size:.74rem;letter-spacing:.05em;padding:6px 14px}
+  .jury-ig{gap:6px;padding:4px 12px 4px 5px;font-size:.76rem}
+  .jury-ig .ig-ico{width:22px;height:22px;background-size:13px,auto}
+}
+
 /* PRACTICE */
 .practice{background:linear-gradient(180deg,#fff,#f0f2fc)}
 .prep-block{scroll-margin-top:86px;background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(22,34,140,.08);margin-bottom:28px}
@@ -243,7 +307,8 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
   .ig-nav{display:none}
   .nav-links{display:none}.menu-btn{display:block}
   .hero h1{font-size:2.6rem}
-  .comp-grid,.tool-grid,.how-grid{grid-template-columns:1fr}
+  .comp-grid,.tool-grid,.how-grid,.jury-grid{grid-template-columns:1fr}
+  .jury-grid{max-width:440px;margin:0 auto}
   .prep-wrap{grid-template-columns:1fr}
   .sec-title{font-size:1.7rem}
   section{padding:54px 0}
@@ -259,6 +324,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="#competitions">Championships</a>
+      <a href="#jury">Jury</a>
       <a href="#practice">Practice</a>
       <a href="#how">How it works</a>
       <a href="#how-to-play">How to play</a>
@@ -307,6 +373,177 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
       <div class="comp comp-skeleton" aria-hidden="true"></div>
     </div>
     <p class="load-msg" id="comp-msg" hidden></p>
+  </div>
+</section>
+
+<!-- MEET OUR JURY — static content (not from the dashboard API); photos in assets/champions/jury/.
+     "View full profile" opens the matching <dialog> below (data-jury = dialog id). -->
+<section class="jury" id="jury">
+  <div class="wrap">
+    <div class="jury-head">
+      <span class="jury-badge">★ Drawing Competition 2026</span>
+      <h2 class="sec-title">Meet Our <span>Jury</span></h2>
+      <p class="sec-sub">Every entry is reviewed by accomplished artists and art professionals with years of exhibition and curation experience behind them.</p>
+    </div>
+
+    <div class="jury-grid">
+      <article class="jury-card">
+        <img class="jury-photo" src="assets/champions/jury/hemali-shah.jpg" alt="Hemali Shah" width="352" height="440" loading="lazy">
+        <h3>Hemali Shah</h3>
+        <p class="jury-role">Watercolour Artist · Ahmedabad</p>
+        <a class="jury-ig" href="https://www.instagram.com/hemalishah_10/" target="_blank" rel="noopener" data-ga="Jury IG Hemali"><span class="ig-ico" aria-hidden="true"></span><span>@hemalishah_<wbr>10</span></a>
+        <p class="jury-bio">Award-winning watercolourist exhibited with The Bombay Art Society, Art Society of India and IWS International.</p>
+        <ul class="jury-stats">
+          <li><b>15+</b>Selections</li>
+          <li><b>10+</b>Group Shows</li>
+          <li><b>5+</b>Awards</li>
+        </ul>
+        <button type="button" class="btn btn-yellow jury-more" data-jury="jury-hemali" data-ga="Jury Hemali">View full profile →</button>
+      </article>
+
+      <article class="jury-card">
+        <img class="jury-photo" src="assets/champions/jury/thomas-joseph.jpg" alt="Ar. Thomas Joseph" width="352" height="440" loading="lazy">
+        <h3>Ar. Thomas Joseph</h3>
+        <p class="jury-role">Architect · Furniture Designer</p>
+        <a class="jury-ig" href="https://www.instagram.com/thomasputhumana/" target="_blank" rel="noopener" data-ga="Jury IG Thomas"><span class="ig-ico" aria-hidden="true"></span><span>@thomasputhumana</span></a>
+        <p class="jury-bio">NIT Calicut architect and NID furniture designer, co-founder of Design Narrative and Found Objects Gallery.</p>
+        <ul class="jury-stats">
+          <li><b>2</b>Ventures</li>
+          <li><b>1</b>Patent</li>
+          <li><b>NID</b>Alumnus</li>
+        </ul>
+        <button type="button" class="btn btn-yellow jury-more" data-jury="jury-thomas" data-ga="Jury Thomas">View full profile →</button>
+      </article>
+
+      <article class="jury-card">
+        <img class="jury-photo" src="assets/champions/jury/priya-adhyaru-mehta.jpg" alt="Priya Adhyaru Mehta" width="352" height="440" loading="lazy">
+        <h3>Priya Adhyaru Mehta</h3>
+        <p class="jury-role">Art Curator · Author · Cultural Narrator</p>
+        <a class="jury-ig" href="https://www.instagram.com/priya_adhyaru_mehta/" target="_blank" rel="noopener" data-ga="Jury IG Priya"><span class="ig-ico" aria-hidden="true"></span><span>@priya_<wbr>adhyaru_<wbr>mehta</span></a>
+        <p class="jury-bio">Curator for The Times of India, Shree Somnath Trust and Ahmedabad Design Week, and author of six books.</p>
+        <ul class="jury-stats">
+          <li><b>14</b>Exhibitions</li>
+          <li><b>6</b>Books</li>
+          <li><b>10+</b>Years</li>
+        </ul>
+        <button type="button" class="btn btn-yellow jury-more" data-jury="jury-priya" data-ga="Jury Priya">View full profile →</button>
+      </article>
+    </div>
+
+    <!-- FULL PROFILES (popups) -->
+    <dialog class="jury-modal" id="jury-hemali" aria-labelledby="jury-hemali-name">
+      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <div class="jm-body">
+        <div class="jm-head">
+          <img src="assets/champions/jury/hemali-shah.jpg" alt="" width="352" height="440" loading="lazy">
+          <div>
+            <h3 id="jury-hemali-name">Hemali Shah</h3>
+            <p class="jury-role">Watercolour Artist · Ahmedabad</p>
+            <p class="jm-edu">Diploma in Fine Arts</p>
+            <p class="jm-about">Hemali Shah is an Ahmedabad-based watercolour artist. Her paintings have been shown in solo, duo and group exhibitions across Gujarat and India, selected for the annual exhibitions of The Bombay Art Society and the Art Society of India, and shown internationally with the International Watercolour Society. She received the Gujarat Lalit Kala Academy award at the 62nd State Art Exhibition.</p>
+          </div>
+        </div>
+        <div class="jm-cols">
+          <div>
+            <h4>Exhibitions</h4>
+            <ul class="jm-list">
+              <li><b>Solo Show</b> — Ravishankar Rawal Kala Bhavan <span class="yr">2019</span></li>
+              <li><b>Duo Show</b> — Amdavad ni Gufa <span class="yr">2020</span></li>
+              <li><b>“Enthralling Eight”</b> — Hutheesing, Gufa &amp; Bhavnagar <span class="yr">2018–21</span></li>
+              <li><b>Group Shows</b> — Khajuraho Intl. Art Mart, Sfurti &amp; more</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Awards &amp; Selections</h4>
+            <ul class="jm-list">
+              <li><b>Gujarat Lalit Kala Academy Award</b> — 62nd State Art Exhibition <span class="yr">2022</span></li>
+              <li><b>The Bombay Art Society</b> — 129th Annual Exhibition <span class="yr">2021</span></li>
+              <li><b>Art Society of India</b> — 104th Annual Exhibition <span class="yr">2022</span></li>
+              <li><b>International Watercolour Society</b> — Malaysia <span class="yr">2018</span> · <b>Olympiart</b>, Delhi <span class="yr">2019</span></li>
+              <li><b>Upcoming Artist Award</b> — live painting, Rani ki Vav, Patan</li>
+              <li><b>Prizes</b> — Gufa Chitro (Ajanta–Ellora) and Sai Art Foundation <span class="yr">2025</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="jury-modal" id="jury-thomas" aria-labelledby="jury-thomas-name">
+      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <div class="jm-body">
+        <div class="jm-head">
+          <img src="assets/champions/jury/thomas-joseph.jpg" alt="" width="352" height="440" loading="lazy">
+          <div>
+            <h3 id="jury-thomas-name">Ar. Thomas Joseph</h3>
+            <p class="jury-role">Architect · Furniture Designer · Entrepreneur</p>
+            <p class="jm-edu">B.Arch, NIT Calicut · Furniture Design, NID</p>
+            <p class="jm-about">Ar. Thomas Joseph is an architect and furniture designer who studied architecture at NIT Calicut and furniture design at NID Ahmedabad. He is Creative Head at Rexpro Enterprises, one of India's largest retail fit-out manufacturers, and co-founded the design studio Design Narrative and Found Objects Gallery. His work spans architecture, furniture, art and decor, and he holds a patent for retractable, mobile low-cost housing.</p>
+          </div>
+        </div>
+        <div class="jm-cols">
+          <div>
+            <h4>Career &amp; Ventures</h4>
+            <ul class="jm-list">
+              <li><b>Creative Head, Rexpro Enterprises</b> — one of India's largest retail fit-out manufacturers, with creative direction on large-scale retail projects</li>
+              <li><b>Co-founder, Design Narrative</b> — multi-disciplinary design studio</li>
+              <li><b>Co-founder, Found Objects Gallery</b> — curated art and decor design pieces</li>
+              <li><b>Architectural practice</b> — worked with prominent architects</li>
+              <li><b>Humming Trees Homestay</b> — plantation stay in Pala, his passion project</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Education &amp; Highlights</h4>
+            <ul class="jm-list">
+              <li><b>NIT Calicut</b> — Bachelor of Architecture <span class="yr">2013</span></li>
+              <li><b>NID Ahmedabad</b> — Master's in Furniture Design</li>
+              <li><b>Patent holder</b> — retractable mobile low-cost housing</li>
+              <li><b>Multi-disciplinary design</b> — architecture, furniture, art and decor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="jury-modal" id="jury-priya" aria-labelledby="jury-priya-name">
+      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <div class="jm-body">
+        <div class="jm-head">
+          <img src="assets/champions/jury/priya-adhyaru-mehta.jpg" alt="" width="352" height="440" loading="lazy">
+          <div>
+            <h3 id="jury-priya-name">Priya Adhyaru Mehta</h3>
+            <p class="jury-role">Art Curator · Author · Cultural Narrator</p>
+            <p class="jm-edu">Curator of 14 exhibitions &amp; art catalogues</p>
+            <p class="jm-about">Priya Adhyaru Mehta is an Indian art curator, author and cultural documentarian whose work connects literature, visual arts, heritage and scripture with contemporary conversation. She has conceptualised and curated exhibitions and art festivals for The Times of India, Shree Somnath Trust and Ahmedabad Design Week, and her approach centres on narrative-led exhibitions, accessible art writing and regional art histories.</p>
+          </div>
+        </div>
+        <div class="jm-cols">
+          <div>
+            <h4>Curatorial Highlights</h4>
+            <ul class="jm-list">
+              <li><b>Remembering the Bronze Wizard</b> — Ratilal Kansodaria retrospective, Kanoria Centre for Arts <span class="yr">2026</span></li>
+              <li><b>From the Bazaar to the Canon</b> — Gujarat Vishvakosh Trust, Ahmedabad Cultural Week <span class="yr">2026</span></li>
+              <li><b>Jhankhi: The Holy Glimpses</b> — Karnavati University, Ahmedabad Design Week <span class="yr">2025</span></li>
+              <li><b>Transmundane</b> — Bhavana Mehta Retrospective <span class="yr">2024</span></li>
+              <li><b>Confluence: The Story of Migration</b> — Shree Somnath Trust <span class="yr">2023</span></li>
+              <li><b>Strings and Strands</b> — Chandana Hore, Art Magnum, New Delhi <span class="yr">2023</span></li>
+              <li><b>Times Art Fest</b> <span class="yr">2020</span> &amp; <b>The Art of India</b> <span class="yr">2022</span> — The Times of India</li>
+              <li><b>Art O Nama I &amp; II</b> — Ahmedabad Mirror <span class="yr">2015–16</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Books Authored</h4>
+            <ul class="jm-list">
+              <li><b>Kavyatrayi</b> — Nav Bharat Sahitya Mandir <span class="yr">2012</span></li>
+              <li><b>Pol Ni Khadki E Thi</b> — Nav Bharat Sahitya Mandir <span class="yr">2013</span></li>
+              <li><b>Sundarkand</b> — multilingual, with paintings by Isha Majithia <span class="yr">2016</span></li>
+              <li><b>Secret to Success</b> — Zen Opus <span class="yr">2022</span></li>
+              <li><b>Temples and Their Tales</b> — Zen Opus <span class="yr">2023</span></li>
+              <li><b>The Bronze Wizard: Ratilal Kansodaria</b> <span class="yr">2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </div>
 </section>
 
@@ -391,6 +628,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     <a href="#top" class="logo" style="justify-content:center;margin-bottom:14px"><img src="assets/champions/champions-logo-white.png" alt="Studentink Champions" style="height:48px"></a>
     <div class="links">
       <a href="#competitions" data-ga="Champions">Championships</a>
+      <a href="#jury">Jury</a>
       <a href="#practice">Practice</a>
       <a href="https://www.instagram.com/studentink.champions/" target="_blank" rel="noopener">Instagram</a>
       <a href="index.html" data-ga="Main Site">Studentink.octopod.co.in</a>
@@ -406,6 +644,16 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     const open=l.style.display==='flex';
     l.style.cssText=open?'':'display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:#16228c;padding:20px 24px;gap:16px;border-top:1px solid rgba(255,255,255,.12)';
   });
+
+  // ==================== JURY ====================
+  // "View full profile" opens that judge's <dialog>; × (a <form method="dialog"> button) and Esc close it,
+  // and so does a click on the dimmed backdrop (.jm-body fills the dialog, so only the backdrop hits the dialog itself)
+  document.querySelectorAll('[data-jury]').forEach(button=>button.addEventListener('click',()=>{
+    document.getElementById(button.dataset.jury)?.showModal();
+  }));
+  document.querySelectorAll('.jury-modal').forEach(dialog=>dialog.addEventListener('click',event=>{
+    if(event.target===dialog) dialog.close();
+  }));
 
   // ==================== PAGE CONTENT ====================
   // Championships (+ their "Prepare to Win" packs), How to Play videos and Instagram posts are managed
