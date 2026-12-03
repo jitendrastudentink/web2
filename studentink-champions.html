@@ -432,7 +432,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
 
     <!-- FULL PROFILES (popups) -->
     <dialog class="jury-modal" id="jury-hemali" aria-labelledby="jury-hemali-name">
-      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <form method="dialog"><button class="jm-close" aria-label="Close" data-ga="Jury Close Hemali">×</button></form>
       <div class="jm-body">
         <div class="jm-head">
           <img src="assets/champions/jury/hemali-shah.jpg" alt="" width="352" height="440" loading="lazy">
@@ -469,7 +469,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     </dialog>
 
     <dialog class="jury-modal" id="jury-thomas" aria-labelledby="jury-thomas-name">
-      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <form method="dialog"><button class="jm-close" aria-label="Close" data-ga="Jury Close Thomas">×</button></form>
       <div class="jm-body">
         <div class="jm-head">
           <img src="assets/champions/jury/thomas-joseph.jpg" alt="" width="352" height="440" loading="lazy">
@@ -505,7 +505,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     </dialog>
 
     <dialog class="jury-modal" id="jury-priya" aria-labelledby="jury-priya-name">
-      <form method="dialog"><button class="jm-close" aria-label="Close">×</button></form>
+      <form method="dialog"><button class="jm-close" aria-label="Close" data-ga="Jury Close Priya">×</button></form>
       <div class="jm-body">
         <div class="jm-head">
           <img src="assets/champions/jury/priya-adhyaru-mehta.jpg" alt="" width="352" height="440" loading="lazy">
@@ -647,13 +647,37 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
 
   // ==================== JURY ====================
   // "View full profile" opens that judge's <dialog>; × (a <form method="dialog"> button) and Esc close it,
-  // and so does a click on the dimmed backdrop (.jm-body fills the dialog, so only the backdrop hits the dialog itself)
+  // and so does a click on the dimmed backdrop (.jm-body fills the dialog, so only the backdrop hits the dialog itself).
+  //
+  // Analytics (GA4 through analytics.js; every name starts "Studentink Champions : ", 40 characters max):
+  //   clicks, from data-ga:  Jury Priya (profile opened) · Jury IG Priya (Instagram) · Jury Close Priya (×)
+  //   added here:            Jury Seen (section came on screen, once per visit)
+  //                          Jury Read Priya + read_seconds (profile closed in any way, with how long it was open)
+  const gaTrack=(label,params)=>{
+    if(window.trackEvent) trackEvent(label,params);
+    else document.addEventListener('DOMContentLoaded',()=>window.trackEvent&&trackEvent(label,params),{once:true}); // analytics.js is deferred
+  };
+  const juryHead=document.querySelector('.jury-head');
+  if(juryHead&&'IntersectionObserver' in window){
+    new IntersectionObserver((entries,observer)=>{
+      if(!entries[0].isIntersecting) return;
+      observer.disconnect();
+      gaTrack('Jury Seen');
+    },{threshold:.6}).observe(juryHead);
+  }
   document.querySelectorAll('[data-jury]').forEach(button=>button.addEventListener('click',()=>{
-    document.getElementById(button.dataset.jury)?.showModal();
+    const dialog=document.getElementById(button.dataset.jury);
+    if(!dialog) return;
+    dialog.showModal();
+    dialog.dataset.openedAt=Date.now();
   }));
-  document.querySelectorAll('.jury-modal').forEach(dialog=>dialog.addEventListener('click',event=>{
-    if(event.target===dialog) dialog.close();
-  }));
+  document.querySelectorAll('.jury-modal').forEach(dialog=>{
+    const name=dialog.id.replace('jury-','').replace(/^./,c=>c.toUpperCase()); // jury-priya → Priya
+    dialog.addEventListener('click',event=>{ if(event.target===dialog) dialog.close(); });
+    dialog.addEventListener('close',()=>{
+      gaTrack('Jury Read '+name,{read_seconds:Math.round((Date.now()-Number(dialog.dataset.openedAt))/1000)});
+    });
+  });
 
   // ==================== PAGE CONTENT ====================
   // Championships (+ their "Prepare to Win" packs), How to Play videos and Instagram posts are managed
