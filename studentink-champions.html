@@ -140,7 +140,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(22,34,140,.96);backdrop-
   radial-gradient(45% 40% at 5% 100%,rgba(41,182,246,.16),transparent 60%),
   linear-gradient(160deg,var(--blue-3),var(--blue) 55%,var(--blue-2))}
 .jury-head{text-align:center}
-.jury-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#1a1a00;font-family:var(--head);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;border-radius:40px;margin-bottom:16px}
+.jury-badge,.faq-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#1a1a00;font-family:var(--head);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;border-radius:40px;margin-bottom:16px}
 .jury .sec-title{color:#fff}
 .jury .sec-title span{color:var(--yellow)}
 .jury .sec-sub{color:rgba(255,255,255,.78);max-width:620px}
@@ -193,7 +193,7 @@ html:has(.jury-modal[open]){overflow:hidden}
 @media(max-width:480px){
   .jury-card{padding:22px 16px}
   .jury-stats li{font-size:.66rem}
-  .jury-badge{font-size:.74rem;letter-spacing:.05em;padding:6px 14px}
+  .jury-badge,.faq-badge{font-size:.74rem;letter-spacing:.05em;padding:6px 14px}
   .jury-ig{gap:6px;padding:4px 12px 4px 5px;font-size:.76rem}
   .jury-ig .ig-ico{width:22px;height:22px;background-size:13px,auto}
 }
@@ -231,11 +231,18 @@ html:has(.jury-modal[open]){overflow:hidden}
 .step p{color:var(--muted);font-size:.9rem}
 /* HOW TO PLAY: videos, or "Coming Soon" while there are none */
 #how-to-play{padding-top:0}
-#how-to-play .sec-title{margin-bottom:28px}
-/* two videos per row (one on phones, or when there is only one video) */
+#how-to-play .sec-title{margin-bottom:24px}
+/* two videos per row (one on phones, or when there is only one video); the FAQ list below uses the same 1000px width */
 .play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:0 auto}
-.play-grid.single{grid-template-columns:1fr;max-width:760px}
+.play-grid.single{grid-template-columns:1fr;max-width:760px;margin:0 auto}
 @media(max-width:640px){.play-grid{grid-template-columns:1fr}}
+/* language tabs above the videos; shown only when the videos are in more than one language */
+.play-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.play-tab{font-family:var(--head);font-weight:600;font-size:1rem;line-height:1.4;padding:10px 26px;border-radius:40px;border:2px solid #dfe3f7;background:#fff;color:var(--blue);cursor:pointer;transition:.2s}
+.play-tab:hover{border-color:var(--blue)}
+.play-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(22,34,140,.25)}
+.play-tab:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:480px){.play-tabs{gap:8px}.play-tab{padding:8px 18px;font-size:.92rem}}
 .video-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(22,34,140,.1)}
 .video-card video,.video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--blue-2)}
 /* YouTube: only a thumbnail + play button until clicked, so the page doesn't load YouTube's player up front */
@@ -252,6 +259,45 @@ html:has(.jury-modal[open]){overflow:hidden}
 .play-box .soon{display:inline-block;background:var(--yellow);color:#1a1a00;font-family:var(--head);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 30px;border-radius:40px;font-size:1.1rem}
 .play-box h3{font-size:1.4rem;color:var(--blue);margin-bottom:8px}
 .play-box p{color:var(--muted);max-width:520px;margin:0 auto}
+
+/* FAQ — native <details> accordion; the + turns into a × while an answer is open */
+.faq{background:linear-gradient(180deg,#eef0fd,#fff)}
+.faq-head{text-align:center}
+.faq .sec-sub{margin-bottom:32px}
+.faq-list{display:grid;gap:12px;max-width:1000px;margin:0 auto}
+.faq-item{background:#fff;border:1.5px solid #e4e7f8;border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.faq-item:hover,.faq-item[open]{border-color:#c9cff5;box-shadow:0 8px 24px rgba(22,34,140,.08)}
+.faq-item summary{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none;border-radius:16px;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.35;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.faq-ico{flex:none;width:36px;height:36px;border-radius:10px;background:#eceefb;display:grid;place-items:center;font-size:1.15rem}
+.faq-q{flex:1;min-width:0}
+.faq-plus{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:var(--blue);transition:transform .2s,background .2s}
+.faq-plus::before,.faq-plus::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:#fff}
+.faq-plus::after{transform:rotate(90deg)}
+.faq-item[open] .faq-plus{transform:rotate(45deg);background:var(--pink)}
+.faq-a{padding:0 18px 20px 68px;font-size:.95rem;color:var(--muted)}
+.faq-a p{margin-bottom:10px}
+.faq-a>:last-child{margin-bottom:0}
+.faq-a ul{list-style:none;margin-bottom:10px}
+.faq-a ul li{position:relative;padding-left:18px;margin-bottom:6px}
+.faq-a ul li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.faq-a b{font-weight:600;color:var(--ink)}
+.faq-steps{list-style:none;display:grid;gap:12px}
+.faq-steps>li{background:#f6f7fd;border-radius:14px;padding:14px 16px}
+.faq-steps h4{font-family:var(--head);font-weight:600;font-size:1rem;color:var(--blue);margin-bottom:6px}
+.faq-steps h4 span{color:var(--pink)}
+.faq-steps ul:last-child{margin-bottom:0}
+.faq-steps ul li:last-child{margin-bottom:0}
+.faq-apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.faq-apps .btn{padding:10px 20px;font-size:.9rem;box-shadow:none}
+.faq-more{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px;color:var(--muted);font-size:.95rem}
+.faq-more .btn{padding:11px 24px;font-size:.95rem}
+@media(max-width:640px){
+  .faq-item summary{gap:10px;padding:14px;font-size:.98rem}
+  .faq-a{padding:0 14px 16px}
+}
+@media(prefers-reduced-motion:reduce){.faq-plus{transition:none}}
 
 /* INSTAGRAM CTA */
 .insta{text-align:center}
@@ -328,6 +374,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
       <a href="#practice">Practice</a>
       <a href="#how">How it works</a>
       <a href="#how-to-play">How to play</a>
+      <a href="#faq">FAQs</a>
       <a href="#support">Support</a>
     </nav>
     <button class="menu-btn" aria-label="menu">☰</button>
@@ -573,9 +620,96 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
 <section id="how-to-play">
   <div class="wrap">
     <h2 class="sec-title">How to Play</h2>
+    <div class="play-tabs" id="play-tabs" role="tablist" aria-label="Video language" hidden></div>
     <div class="play-grid" id="play-grid" hidden></div>
     <div class="play-box" id="play-soon">
       <span class="soon">⏳ Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — static content (not from the dashboard API); each question is a <details>, closed until tapped. -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head">
+      <span class="faq-badge">FAQs</span>
+      <h2 class="sec-title">Frequently Asked Questions</h2>
+      <p class="sec-sub">Everything you need to know to submit your entry.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" data-faq="Submit">
+        <summary><span class="faq-ico" aria-hidden="true">🎨</span><span class="faq-q">How do I submit my drawing?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a">
+          <p>Follow these simple steps to submit your drawing:</p>
+          <ol class="faq-steps">
+            <li>
+              <h4><span>Step 1:</span> Download the Studentink App</h4>
+              <ul><li>Click on the Android or iOS button below to download and install the Studentink App.</li></ul>
+              <div class="faq-apps">
+                <a class="btn btn-blue" href="https://play.google.com/store/apps/details?id=com.msguru.octopod" target="_blank" rel="noopener" data-ga="FAQ App Android">Android</a>
+                <a class="btn btn-blue" href="https://apps.apple.com/in/app/studentink/id1494584140" target="_blank" rel="noopener" data-ga="FAQ App iOS">iOS</a>
+              </div>
+            </li>
+            <li>
+              <h4><span>Step 2:</span> Log in to the App</h4>
+              <ul>
+                <li><b>New Users:</b> Enter your registered mobile number, verify the OTP and set your PIN.</li>
+                <li><b>Existing Users:</b> Log in using your registered mobile number and PIN.</li>
+              </ul>
+            </li>
+            <li>
+              <h4><span>Step 3:</span> Open Studentink Champions</h4>
+              <ul>
+                <li>Select your profile after logging in.</li>
+                <li>On the Schoolcity page, locate the <b>🏆 Champions</b> button at the bottom-right corner.</li>
+                <li>Tap the button to view your registered competition.</li>
+              </ul>
+            </li>
+            <li>
+              <h4><span>Step 4:</span> Read the Rules and Guidelines</h4>
+              <ul>
+                <li>Go through the competition rules and guidelines before submitting your drawing.</li>
+                <!-- TODO: add "Click here to read the Rules and Guidelines." as a link once the Rules and Guidelines URL is available -->
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="faq-item" data-faq="Champions Btn">
+        <summary><span class="faq-ico" aria-hidden="true">🏆</span><span class="faq-q">I am unable to see the Champions button. What should I do?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a">
+          <p>The <b>🏆 Champions</b> button is available at the bottom-right corner of the Schoolcity page after you log in.</p>
+          <p>If you cannot see the button:</p>
+          <ul>
+            <li>Check whether you are logged in with the correct registered mobile number and profile.</li>
+            <li>Update the Studentink App to the latest version from the Google Play Store or Apple App Store.</li>
+            <li>Close and reopen the app after updating.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="faq-item" data-faq="Siblings">
+        <summary><span class="faq-ico" aria-hidden="true">👨‍👩‍👧‍👦</span><span class="faq-q">I have registered siblings with the same mobile number. How do I submit each child's entry?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a">
+          <p>Each child has a separate profile in the Studentink App, and the <b>🏆 Champions</b> button shows the competition of the profile that is currently selected.</p>
+          <p>To submit for another child:</p>
+          <ul>
+            <li>Log in with your registered mobile number and PIN.</li>
+            <li>Go to the <b>Academy</b> section and switch to the other child's profile.</li>
+            <li>Tap the <b>🏆 Champions</b> button to view that child's registered competition and submit the entry.</li>
+          </ul>
+          <p>Repeat these steps for each sibling.</p>
+        </div>
+      </details>
+      <details class="faq-item" data-faq="Forgot PIN">
+        <summary><span class="faq-ico" aria-hidden="true">🔑</span><span class="faq-q">What should I do if I have forgotten my PIN?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a">
+          <p>You can use the <b>Forgot PIN</b> option on the login screen to reset your PIN. Follow the instructions to verify your registered mobile number and set a new PIN.</p>
+        </div>
+      </details>
+    </div>
+    <div class="faq-more">
+      <span>Still have questions?</span>
+      <a href="#support" class="btn btn-blue" data-ga="FAQ Support">Contact Support →</a>
     </div>
   </div>
 </section>
@@ -653,6 +787,7 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
   //   clicks, from data-ga:  Jury Priya (profile opened) · Jury IG Priya (Instagram) · Jury Close Priya (×)
   //   added here:            Jury Seen (section came on screen, once per visit)
   //                          Jury Read Priya + read_seconds (profile closed in any way, with how long it was open)
+  //                          FAQ Forgot PIN (a question was expanded; the name comes from data-faq, 17 characters max)
   const gaTrack=(label,params)=>{
     if(window.trackEvent) trackEvent(label,params);
     else document.addEventListener('DOMContentLoaded',()=>window.trackEvent&&trackEvent(label,params),{once:true}); // analytics.js is deferred
@@ -678,6 +813,12 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
       gaTrack('Jury Read '+name,{read_seconds:Math.round((Date.now()-Number(dialog.dataset.openedAt))/1000)});
     });
   });
+
+  // ==================== FAQ ====================
+  // <summary> is not a link or button, so analytics.js doesn't see it; an expanded question is reported here
+  document.querySelectorAll('.faq-item').forEach(item=>item.addEventListener('toggle',()=>{
+    if(item.open) gaTrack('FAQ '+item.dataset.faq);
+  }));
 
   // ==================== PAGE CONTENT ====================
   // Championships (+ their "Prepare to Win" packs), How to Play videos and Instagram posts are managed
@@ -796,6 +937,37 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
     return /^[\w-]{11}$/.test(candidate)?candidate:null;
   }
 
+  // Language tabs for the videos. The API has no language field yet, so the language is read from the script
+  // the title is written in (Devanagari → Hindi, Tamil → Tamil, anything else → English); if the API starts
+  // sending v.language ("english" / "hindi" / "tamil"), that wins.
+  const VIDEO_LANGS=[{key:'english',label:'English'},{key:'hindi',label:'हिन्दी',lang:'hi'},{key:'tamil',label:'தமிழ்',lang:'ta'}];
+  function videoLang(v){
+    const given=String(v.language||'').toLowerCase();
+    if(VIDEO_LANGS.some(l=>l.key===given)) return given;
+    if(/[\u0900-\u097F]/.test(v.title||'')) return 'hindi';
+    if(/[\u0B80-\u0BFF]/.test(v.title||'')) return 'tamil';
+    return 'english';
+  }
+  function showVideos(videos){
+    const playGrid=document.getElementById('play-grid'), tabBar=document.getElementById('play-tabs');
+    // Cards are rebuilt on every switch, which also stops a video left playing in the previous tab
+    const fill=list=>{
+      playGrid.replaceChildren(...list.map(videoCard));
+      playGrid.classList.toggle('single',list.length===1);
+    };
+    const langs=VIDEO_LANGS.filter(l=>videos.some(v=>videoLang(v)===l.key));
+    if(langs.length<2){ fill(videos); return; }
+    const tabs=langs.map(l=>el('button',{type:'button',class:'play-tab',role:'tab',lang:l.lang,'aria-controls':'play-grid',ga:'How to Play '+l.key[0].toUpperCase()+l.key.slice(1)},l.label));
+    const select=index=>{
+      tabs.forEach((tab,i)=>tab.setAttribute('aria-selected',i===index?'true':'false'));
+      fill(videos.filter(v=>videoLang(v)===langs[index].key));
+    };
+    tabs.forEach((tab,i)=>tab.addEventListener('click',()=>select(i)));
+    tabBar.replaceChildren(...tabs);
+    tabBar.hidden=false;
+    select(0);
+  }
+
   function videoCard(v){
     const poster=webLink(v.thumbnail);
     const body=el('div',{class:'vc-body'},el('h3',{},v.title),v.description?el('p',{},v.description):null);
@@ -840,10 +1012,8 @@ footer .fine{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:10px}
 
     const videos=(data.videos||[]).filter(v=>webLink(v.url));
     if(videos.length){
-      const playGrid=document.getElementById('play-grid');
-      playGrid.replaceChildren(...videos.map(videoCard));
-      playGrid.classList.toggle('single',videos.length===1);
-      playGrid.hidden=false;
+      showVideos(videos);
+      document.getElementById('play-grid').hidden=false;
       document.getElementById('play-soon').hidden=true;
     }
 
